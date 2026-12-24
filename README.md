@@ -1,0 +1,44 @@
+# Firmenauto um Fünf (KevBoyChallenge)
+
+Ein satirisches 3D-Open-World-Spiel für Kevin: Wecker, Donaukraftwerke, Schladming, 38 Zentimeter Neusiedler See, Spritzerstandln und eine spontane Flugbuchung nach Ibiza.
+
+## Starten
+
+Die Sounds werden per `fetch` geladen, daher braucht es einen kleinen Webserver:
+
+```sh
+python3 -m http.server 8000
+```
+
+Dann `http://localhost:8000` öffnen. Three.js und die Schriften kommen aus dem Netz.
+
+## Steuerung
+
+| | PC | Handy |
+|---|---|---|
+| Lenken, gehen | WASD oder Pfeile | linker Daumen |
+| Gas, Bremse | W, S | Gas, Bremse |
+| Ein- und Aussteigen | E | Rein, Raus |
+| Handbremse, Sprung beim Wingsurfen | Leertaste | Sprung |
+| Hupe, Radio, Telefon | H, R, T | Hupe, Radio, Tel. |
+| Karte und Einstellungen | M | Menü |
+
+Lenkhilfe, Automatikgas und Lenkempfindlichkeit stehen im Menü.
+
+## Missionen
+
+1. Firmenauto um fünf
+2. Abnahme in Ybbs
+3. Dienstreise Deutschland
+4. Afterwork in Schladming, Rennen gegen Guido
+5. Homeoffice
+6. 38 Zentimeter
+7. Die Spritzer-Tour
+8. Bonus: Kevin hebt ab (Ibiza)
+
+## Dateien
+
+- `index.html`: das ganze Spiel (Three.js r147, ohne Build-Schritt)
+- `snd/`: Stimmen, Geräusche und Musik, erzeugt mit ElevenLabs. `v.mp3` und `s.mp3` sind Sammeldateien, die Zeitmarken stehen in `TAB` in `index.html`.
+
+Alles Satire. Wer trinkt, fährt nicht, auch nicht mit dem Radl. Kein offizielles Spiel der genannten Marken oder Unternehmen.
