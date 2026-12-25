@@ -340,10 +340,69 @@ def sport(x,yw,z):
 @njit(cache=True,fastmath=True)
 def sportrahmen(x,yw,z):
     y=yw-1.667;ax=abs(x);s=z-(.1200-ax*ax*6.4-2.0e2*max(0.,ax-.05)**3)-y*.12;h=.0235-.06*max(0.,ax-.02)*3.2*.5;d=max(max(abs(y-h*.75)-.0028,abs(s)-.0026),ax-.0735);return min(d,rbox(ax-.0755,y-.012+max(0.,-z)*.08,z-.022,.0018,.0036,.066,.0012))
+# ---- Helme und Skibrille (Kopf lokal um 1.55)
+@njit(cache=True,fastmath=True)
+def hrand(z): return .140+.034*ss(.02,.10,z)-.034*(1-ss(-.105,-.02,z))
+@njit(cache=True,fastmath=True)
+def schlitz(x,y,z,z0,l,dr):
+    a=atan2(x,y-.128);k=1-.22*(1-ss(-.10,.02,z));d=1.
+    for i in range(3):
+        c=(0.,.43,.86)[i]*k;L=l*(1.,.96,.78)[i];u=(z-z0-(0.,-.004,-.012)[i])/L;w=.0112*sqrt(max(0.,1-u*u))*(1.,1.,.9)[i]
+        d=min(d,max(abs(abs(a)-c)*.108-w,abs(u)*L-L))
+    return d
+@njit(cache=True,fastmath=True)
+def helm(x,yw,z):
+    y=yw-1.55;d=smin(ell(x,y-.150,z+.014,.0985,.1070,.1240),ell(x,y-.146,z+.060,.0800,.0860,.1020),.05)
+    d=smax(d,hrand(z)-y,.010);d=smax(d,-min(schlitz(x,y,z,.052,.050,0),schlitz(x,y,z,-.066,.050,0)),.009)
+    return smax(d,-schaedel(x,y,z,.0105),.003)
+@njit(cache=True,fastmath=True)
+def helminnen(x,yw,z):
+    y=yw-1.55;return smax(abs(schaedel(x,y,z,.0078))-.0022,hrand(z)+.004-y,.002)
+@njit(cache=True,fastmath=True)
+def haarhelm(x,yw,z): return max(haar(x,yw,z),schaedel(x,yw-1.55,z,.0045))
+@njit(cache=True)
+def seg2(a,b,a0,b0,a1,b1):
+    da=a1-a0;db=b1-b0;t=min(1.,max(0.,((a-a0)*da+(b-b0)*db)/(da*da+db*db)));return sqrt((a-a0-da*t)**2+(b-b0-db*t)**2)
+@njit(cache=True,fastmath=True)
+def riemen(x,yw,z):
+    y=yw-1.55;ax=abs(x);k=schaedel(x,y,z,0.);h=abs(kopf(x,yw,z)-.0022)-.0012
+    s=min(seg2(y,z,.160,.044,.056,.006),seg2(y,z,.150,-.052,.056,.006))-.0050
+    if ax<.040 or y<.050: s=1.
+    c=abs(((y-.056)*.050+(z-.006)*.066)/.0828)-.0050
+    if y>.060 or z<-.0: c=1.
+    return max(h,min(s,c))
+@njit(cache=True,fastmath=True)
+def skiaus(x,y,z): return ell(x,y-.146,z+.012,.1060,.1130,.1240)
+@njit(cache=True,fastmath=True)
+def skihelm(x,yw,z):
+    y=yw-1.55;d=skiaus(x,y,z);r=.058+.110*ss(.028,.066,z);d=smax(d,r-y,.012)
+    a=atan2(x,y-.128)
+    for zz in (.045,-.045):
+        u=(z-zz)/.030;d=smax(d,-max(abs(abs(a)-.40)*.11-.0075*sqrt(max(0.,1-u*u)),abs(z-zz)-.030),.006)
+    d-=.0030*exp(-((y-(r+.012))/.0045)**2)
+    return smax(d,-schaedel(x,y,z,.0100),.003)
+@njit(cache=True)
+def gog2(ax,y): return ((ax/.0800)**3.2+(abs(y-.117+.10*max(0.,ax-.03)*0.)/.0385)**3.2)**(1/3.2)-1
+@njit(cache=True,fastmath=True)
+def gogr(x,y,z): return sqrt(x*x*1.12+(z+.030)**2)-.1500+(y-.117)**2*3.
+@njit(cache=True,fastmath=True)
+def gognase(x,y,z): return ell(x,y-.074,z-.10,.0195,.024,.06)
+@njit(cache=True,fastmath=True)
+def gglas(x,yw,z):
+    y=yw-1.55;ax=abs(x);f=gog2(ax,y)*.038;return smax(smax(max(f+.0045,.0-z),abs(gogr(x,y,z))-.0018,.002),-gognase(x,y,z)+.004,.004)
+@njit(cache=True,fastmath=True)
+def grahmen(x,yw,z):
+    y=yw-1.55;ax=abs(x);f=gog2(ax,y)*.038;r=gogr(x,y,z);d=smax(smax(f-.0020,abs(r+.013)-.0145,.004),-smax(f+.0052,-(r+.004),.002),.002)
+    return max(smax(smax(d,-gognase(x,y,z),.004),-(kopf(x,yw,z)+.002),.002),.0-z)
+@njit(cache=True,fastmath=True)
+def gband(x,yw,z):
+    y=yw-1.55;return max(max(abs(skiaus(x,y,z)-.0012)-.0020,abs(y-.120)-.0150),z-.052)
 P={ # name:(fn, box, h, tris hi, tris mid, tris lo)
  'kopf':(kopf,((-.1,1.42,-.125),(.1,1.81,.125)),.0021,9000,2600,420),'haar':(haar,((-.11,1.57,-.135),(.11,1.83,.13)),.0019,9000,2200,260),'haarlang':(haarlang,((-.11,1.38,-.14),(.11,1.83,.13)),.003,3000,1500,300),
  'bart':(bart,((-.1,1.53,-.03),(.1,1.68,.14)),.002,2600,1100,60),'brauen':(brauen,((-.065,1.68,.05),(.065,1.71,.12)),.001,900,240,0),'augen':(augen,((-.05,1.65,.06),(.05,1.69,.1)),.0012,700,200,24),'iris':(iris,((-.045,1.655,.084),(.045,1.682,.095)),.0006,400,120,0),
  'rahmen':(rahmen,((-.085,1.635,-.06),(.085,1.695,.13)),.0008,3600,900,60),'glas':(glas,((-.07,1.64,.08),(.07,1.695,.13)),.0008,700,260,24),'sport':(sport,((-.08,1.64,.03),(.08,1.70,.135)),.0009,900,300,30),'sportrahmen':(sportrahmen,((-.085,1.65,-.05),(.085,1.70,.135)),.0009,1400,400,0),
+ 'helm':(helm,((-.112,1.64,-.175),(.112,1.82,.125)),.0017,12000,3200,300),'helminnen':(helminnen,((-.10,1.64,-.125),(.10,1.81,.11)),.0026,1600,600,0),'haarhelm':(haarhelm,((-.10,1.57,-.13),(.10,1.81,.12)),.0022,3200,1000,120),'riemen':(riemen,((-.095,1.53,-.07),(.095,1.72,.08)),.0009,2600,700,0),
+ 'skihelm':(skihelm,((-.12,1.59,-.15),(.12,1.83,.125)),.0021,8000,2600,260),'gglas':(gglas,((-.09,1.61,.0),(.09,1.72,.13)),.0013,900,320,30),'grahmen':(grahmen,((-.095,1.61,-.004),(.095,1.72,.135)),.0014,2600,800,0),'gband':(gband,((-.12,1.63,-.15),(.12,1.71,.06)),.0012,1600,500,0),
  'arme':(arme,((-.62,.98,-.09),(.62,1.42,.09)),.004,2600,1000,120),'hand':(hand,((-.80,.80,-.08),(.80,1.12,.09)),.0024,8000,2400,180),
  'waden':(unterschenkel,((-.28,.03,-.11),(.28,.70,.11)),.004,2600,1000,120),'fuss':(barfuss,((-.27,-.02,-.10),(.27,.17,.21)),.003,3200,1200,0),
  'polo':(polo,((-.40,.86,-.19),(.40,1.53,.21)),.0035,15000,5200,760),'kragen':(kragen,((-.16,1.40,-.13),(.16,1.56,.14)),.0016,4200,1300,110),'knoepfe':(knoepfe,((-.01,1.32,.09),(.01,1.43,.17)),.0011,420,120,0),
@@ -377,7 +436,7 @@ def sm(a,b,x): t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)
 def gewichte(V,name):
     """Knochen: 0 Rumpf 1 Kopf 2,3,4 Arm+x 5,6,7 Arm-x 8,9,10 Bein+x 11,12,13 Bein-x"""
     n=len(V);W=np.zeros((n,14));x,y,z=V.T;ax=abs(x);xs=ax-.198;yy=y-1.395;t=xs*SA-yy*CA;lx=ax-.092;ly=y-.93;tt=lx*SL-ly*CL
-    if name in('kopf','haar','haarlang','bart','brauen','augen','iris','rahmen','glas','sport','sportrahmen'):
+    if name in('kopf','haar','haarlang','bart','brauen','augen','iris','rahmen','glas','sport','sportrahmen','helm','helminnen','haarhelm','riemen','skihelm','gglas','grahmen','gband'):
         k=sm(1.50,1.585,y-.25*np.minimum(z,0)) if name in('kopf','haarlang') else np.ones(n)
         if name=='haarlang': k=np.maximum(k,.8)
         W[:,1]=k;W[:,0]=1-k;return W

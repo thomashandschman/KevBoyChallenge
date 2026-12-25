@@ -33,8 +33,7 @@ Lenkhilfe, Automatikgas und Lenkempfindlichkeit stehen im Menü.
 4. Afterwork in Schladming, Rennen gegen Guido
 5. Homeoffice
 6. 38 Zentimeter
-7. Die Spritzer-Tour
-8. Bonus: Kevin hebt ab (Ibiza)
+7. Die Spritzer-Tour, mit Flugbuchung nach Ibiza am letzten Standl
 
 ## Spiele in den Kraftwerken
 
