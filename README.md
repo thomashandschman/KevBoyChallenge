@@ -36,10 +36,23 @@ Lenkhilfe, Automatikgas und Lenkempfindlichkeit stehen im Menü.
 7. Die Spritzer-Tour
 8. Bonus: Kevin hebt ab (Ibiza)
 
+## Spiele in den Kraftwerken
+
+Bei jedem Besuch kommt ein anderes Spiel dran. Geht es schief, gibt es eine Katastrophe.
+
+| Spiel | Wenn es schiefgeht |
+|---|---|
+| Schaltschrank verdrahten | Trafo explodiert, Kevin muss löschen |
+| Turbine ans Netz bringen | Turbine fliegt durchs Dach |
+| Hochwasser mit vier Wehrtoren | Wien steht unter Wasser |
+| Kühlwasserrohre drehen | Krafthaus läuft voll |
+| Abnahme mit Messwerten | Blackout in ganz Wien |
+
 ## Dateien
 
 - `index.html`: das ganze Spiel (Three.js r147, ohne Build-Schritt)
 - `tex/`: Texturen für Gelände, Straßen, Fassaden und Laub, selbst per Skript erzeugt
+- `mesh/figur.bin`: Kevin und alle anderen Figuren samt Kleidung, erzeugt mit `werkzeug/figuren.py`
 - `snd/`: Stimmen, Geräusche und Musik, erzeugt mit ElevenLabs. `v.mp3` und `s.mp3` sind Sammeldateien, die Zeitmarken stehen in `TAB` in `index.html`.
 
 ## Grafik
