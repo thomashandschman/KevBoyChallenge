@@ -1,4 +1,4 @@
-# Firmenauto um Fünf (KevBoyChallenge)
+# Kev Challenge
 
 Ein satirisches 3D-Open-World-Spiel für Kevin: Wecker, Donaukraftwerke, Schladming, 38 Zentimeter Neusiedler See, Spritzerstandln und eine spontane Flugbuchung nach Ibiza.
 
@@ -39,6 +39,11 @@ Lenkhilfe, Automatikgas und Lenkempfindlichkeit stehen im Menü.
 ## Dateien
 
 - `index.html`: das ganze Spiel (Three.js r147, ohne Build-Schritt)
+- `tex/`: Texturen für Gelände, Straßen, Fassaden und Laub, selbst per Skript erzeugt
 - `snd/`: Stimmen, Geräusche und Musik, erzeugt mit ElevenLabs. `v.mp3` und `s.mp3` sind Sammeldateien, die Zeitmarken stehen in `TAB` in `index.html`.
+
+## Grafik
+
+Schatten, Umgebungsverdeckung und Lichthof laufen im Browser. Wird das Spiel zu langsam, schaltet es diese Effekte schrittweise ab. Am Handy startet es mit weniger Effekten.
 
 Alles Satire. Wer trinkt, fährt nicht, auch nicht mit dem Radl. Kein offizielles Spiel der genannten Marken oder Unternehmen.
