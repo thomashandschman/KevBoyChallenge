@@ -1,4 +1,4 @@
-# Kev Challenge
+# Legenden-Challenge
 
 Ein satirisches 3D-Open-World-Spiel für Kevin: Wecker, Donaukraftwerke, Schladming, 38 Zentimeter Neusiedler See, Spritzerstandln und eine spontane Flugbuchung nach Ibiza.
 
