@@ -455,4 +455,4 @@ if __name__=='__main__':
             buf+=f.astype('<u2').tobytes();K[nm].append([o,nv,len(f)])
         print(nm,K[nm],round(time.time()-t0,1),flush=True)
     while len(buf)%4: buf.append(0)
-    if len(sys.argv)<2: open('out/mesh/figur.bin','wb').write(buf);json.dump(K,open('mesh.json','w'),separators=(',',':'));print(len(buf)/1e6,'MB')
+    if len(sys.argv)<2: json.dump({'b64':__import__('base64').b64encode(bytes(buf)).decode()},open('out/mesh/figur.json','w'));json.dump(K,open('mesh.json','w'),separators=(',',':'));print(len(buf)/1e6,'MB')

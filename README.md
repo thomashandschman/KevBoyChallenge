@@ -52,7 +52,7 @@ Bei jedem Besuch kommt ein anderes Spiel dran. Geht es schief, gibt es eine Kata
 
 - `index.html`: das ganze Spiel (Three.js r147, ohne Build-Schritt)
 - `tex/`: Texturen für Gelände, Straßen, Fassaden und Laub, selbst per Skript erzeugt
-- `mesh/figur.bin`: Kevin und alle anderen Figuren samt Kleidung, erzeugt mit `werkzeug/figuren.py`
+- `mesh/figur.json`: Kevin und alle anderen Figuren samt Kleidung, erzeugt mit `werkzeug/figuren.py`
 - `snd/`: Stimmen, Geräusche und Musik, erzeugt mit ElevenLabs. `v.mp3` und `s.mp3` sind Sammeldateien, die Zeitmarken stehen in `TAB` in `index.html`.
 
 ## Grafik
